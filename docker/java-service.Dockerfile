@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # One Dockerfile for all Java services: docker build --build-arg SERVICE=wallet-service -f docker/java-service.Dockerfile .
 # The Maven cache is shared (and locked) between builds, so dependencies are downloaded only once.
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10.0-eclipse-temurin-27 AS build
 WORKDIR /src
 COPY pom.xml .
 COPY libs libs
