@@ -9,7 +9,7 @@ import { useToast } from '../../src/components/Toast';
 import { Button, Card, Loading, Row, Screen, T } from '../../src/components/ui';
 import { money } from '../../src/format';
 import { radius, space, useTheme } from '../../src/theme';
-import { useI18n } from '../../src/i18n';
+import { payFailText, useI18n } from '../../src/i18n';
 
 const newKey = () => `chk-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 
@@ -47,7 +47,7 @@ export default function Checkout() {
         toast({ title: tr('checkout.ok'), body: tr('checkout.okBody', { n: result.credits }), kind: 'success' });
         router.back();
       } else {
-        toast({ title: tr('checkout.fail'), body: result.failureReason ?? tr('pay.FAILED', { reason: '' }), kind: 'error' });
+        toast({ title: tr('checkout.fail'), body: payFailText(result.failureReason) || tr('pay.FAILED', { reason: '' }), kind: 'error' });
       }
     } catch (e) {
       toast({ title: tr('checkout.error'), body: errorMessage(e), kind: 'error' });

@@ -130,6 +130,7 @@ export const tr = {
   'checkout.ok': 'Ödeme başarılı', 'checkout.okBody': '{n} kredi hesabına ekleniyor.',
   'checkout.fail': 'Ödeme başarısız', 'checkout.error': 'Ödeme yapılamadı',
   'checkout.bonus': ' + {n} bonus',
+  'payfail.CARD_DECLINED': 'Kart reddedildi. Başka bir kart dene.', 'payfail.INSUFFICIENT_FUNDS': 'Kartta yeterli bakiye yok.',
 
   'history.quizzes': 'Quizlerim', 'history.credits': 'Kredi', 'history.payments': 'Ödemeler', 'history.rewards': 'Ödüller', 'history.reports': 'Bildirimlerim',
   'history.noQuizzes': 'Henüz quiz çözmedin', 'history.noQuizzesBody': 'Keşfet sekmesinden bir quiz seç.',
@@ -301,6 +302,7 @@ export const en: Dict = {
   'checkout.ok': 'Payment successful', 'checkout.okBody': '{n} credits are being added.',
   'checkout.fail': 'Payment failed', 'checkout.error': 'Payment could not be made',
   'checkout.bonus': ' + {n} bonus',
+  'payfail.CARD_DECLINED': 'Card declined. Try another card.', 'payfail.INSUFFICIENT_FUNDS': 'Insufficient funds on the card.',
 
   'history.quizzes': 'My quizzes', 'history.credits': 'Credits', 'history.payments': 'Payments', 'history.rewards': 'Rewards', 'history.reports': 'My reports',
   'history.noQuizzes': 'No quizzes yet', 'history.noQuizzesBody': 'Pick a quiz in the Explore tab.',

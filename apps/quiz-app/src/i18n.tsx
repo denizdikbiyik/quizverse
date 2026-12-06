@@ -32,6 +32,12 @@ export function hasKey(key: string) {
   return key in DICTS[current];
 }
 
+/** Payment failure codes from payment-service (CARD_DECLINED…) as readable text; unknown codes are shown as they are. */
+export function payFailText(reason?: string | null): string {
+  if (!reason) return '';
+  return hasKey(`payfail.${reason}`) ? translate(`payfail.${reason}`) : reason;
+}
+
 export const currentLang = () => current;
 export const locale = () => (current === 'tr' ? 'tr-TR' : 'en-US');
 

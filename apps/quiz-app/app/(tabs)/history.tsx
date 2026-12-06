@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMyAttempts, useMyPayments, useMyReports, useMyRewards, useTransactions } from '../../src/api/hooks';
 import { Card, Chip, Empty, Loading, Row, Screen, T, fmtDuration } from '../../src/components/ui';
 import { dateTime, money } from '../../src/format';
-import { Key, useI18n } from '../../src/i18n';
+import { Key, payFailText, useI18n } from '../../src/i18n';
 import { space, useTheme } from '../../src/theme';
 
 const TABS = ['attempts', 'credits', 'payments', 'rewards', 'reports'] as const;
@@ -99,7 +99,7 @@ function Payments() {
             <T style={{ fontWeight: '800' }}>{money(p.amountCents, p.currency)}</T>
           </Row>
           <T v="small" style={{ color: p.status === 'SUCCEEDED' ? t.success : p.status === 'FAILED' ? t.danger : t.muted }}>
-            {tr(`pay.${p.status}` as Key, { n: p.credits, reason: p.failureReason })}
+            {tr(`pay.${p.status}` as Key, { n: p.credits, reason: payFailText(p.failureReason) })}
             {p.cardLast4 ? ` · •••• ${p.cardLast4}` : ''} · {dateTime(p.createdAt)}
           </T>
         </Card>
