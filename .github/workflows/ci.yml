@@ -157,8 +157,11 @@ jobs:
       # third-party actions, their licences or extra token permissions.
       - name: Secret scanning (Gitleaks, all files in the repository)
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest dir /repo --config /repo/.gitleaks.toml --redact --verbose
+      # Report only: findings never fail the job, and --offline-scan stops Trivy from downloading every
+      # Maven POM from Maven Central (which rate-limits CI runners with HTTP 429).
       - name: Vulnerability scan of dependencies and IaC (Trivy, report only)
-        run: docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs --scanners vuln,misconfig --severity CRITICAL,HIGH --ignore-unfixed --exit-code 0 /src
+        continue-on-error: true
+        run: docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs --offline-scan --scanners vuln,misconfig --severity CRITICAL,HIGH --ignore-unfixed --exit-code 0 /src
 
   images:
     name: Build & push images (GHCR, amd64 + arm64)
