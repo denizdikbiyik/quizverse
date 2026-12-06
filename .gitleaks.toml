@@ -1,0 +1,12 @@
+# Gitleaks configuration: default rules, plus the example/placeholder files that only
+# contain "change_me" style sample values (real secrets live in the git-ignored .env).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Example configuration with placeholder values"
+paths = [
+  '''\.env\.example$''',
+  '''apps/.*/\.env\.example$''',
+  '''infra/keycloak/quizverse-realm\.json$''',
+]

@@ -151,26 +151,14 @@ jobs:
   security:
     name: Security scans
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read   # Gitleaks lists the commits of a pull request through the API
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Secret scanning (Gitleaks)
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Vulnerability scan of dependencies and IaC (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: '0'
-          format: table
+      # Both scanners run from their official Docker images, so the job does not depend on
+      # third-party actions, their licences or extra token permissions.
+      - name: Secret scanning (Gitleaks, all files in the repository)
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest dir /repo --config /repo/.gitleaks.toml --redact --verbose
+      - name: Vulnerability scan of dependencies and IaC (Trivy, report only)
+        run: docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs --scanners vuln,misconfig --severity CRITICAL,HIGH --ignore-unfixed --exit-code 0 /src
 
   images:
     name: Build & push images (GHCR, amd64 + arm64)
