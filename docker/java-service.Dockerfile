@@ -10,7 +10,7 @@ ARG SERVICE
 RUN --mount=type=cache,target=/root/.m2,sharing=locked \
     mvn -q -B -pl services/${SERVICE} -am package -Dmaven.test.skip=true -Djacoco.skip=true
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 ARG SERVICE
 RUN groupadd -r app && useradd -r -g app -u 10001 app
 WORKDIR /app
