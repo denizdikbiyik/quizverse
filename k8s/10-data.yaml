@@ -1,0 +1,300 @@
+# Data stores. StatefulSets with PersistentVolumeClaims (kind: local-path provisioner).
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: quizverse
+spec:
+  selector: { app: postgres }
+  ports:
+    - { name: main, port: 5432, targetPort: 5432 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: quizverse
+  labels: { app: postgres, tier: data }
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector: { matchLabels: { app: postgres } }
+  template:
+    metadata:
+      labels: { app: postgres, tier: data }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: qv-secrets, key: POSTGRES_PASSWORD } }
+            - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }
+          resources:
+            requests: { cpu: 100m, memory: 512Mi }
+            limits: { memory: 512Mi }
+          readinessProbe:
+            exec: { command: ["pg_isready", "-U", "postgres"] }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 30
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/postgresql/data }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: quizverse
+spec:
+  selector: { app: mongodb }
+  ports:
+    - { name: main, port: 27017, targetPort: 27017 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: quizverse
+  labels: { app: mongodb, tier: data }
+spec:
+  serviceName: mongodb
+  replicas: 1
+  selector: { matchLabels: { app: mongodb } }
+  template:
+    metadata:
+      labels: { app: mongodb, tier: data }
+    spec:
+      containers:
+        - name: mongodb
+          image: mongo:7.0
+          args: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
+          ports:
+            - containerPort: 27017
+          env:
+            - { name: MONGO_INITDB_ROOT_USERNAME, value: root }
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom: { secretKeyRef: { name: qv-secrets, key: MONGO_PASSWORD } }
+          resources:
+            requests: { cpu: 100m, memory: 512Mi }
+            limits: { memory: 512Mi }
+          readinessProbe:
+            exec: { command: ["mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"] }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 30
+          volumeMounts:
+            - { name: data, mountPath: /data/db }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: quizverse
+spec:
+  selector: { app: redis }
+  ports:
+    - { name: main, port: 6379, targetPort: 6379 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis
+  namespace: quizverse
+  labels: { app: redis, tier: data }
+spec:
+  serviceName: redis
+  replicas: 1
+  selector: { matchLabels: { app: redis } }
+  template:
+    metadata:
+      labels: { app: redis, tier: data }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          args: ["sh", "-c", "exec redis-server --requirepass \"$REDIS_PASSWORD\" --appendonly yes --maxmemory 200mb --maxmemory-policy noeviction"]
+          ports:
+            - containerPort: 6379
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom: { secretKeyRef: { name: qv-secrets, key: REDIS_PASSWORD } }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 256Mi }
+          readinessProbe:
+            exec: { command: ["sh", "-c", "redis-cli -a \"$REDIS_PASSWORD\" --no-auth-warning ping | grep PONG"] }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 30
+          volumeMounts:
+            - { name: data, mountPath: /data }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+  namespace: quizverse
+spec:
+  selector: { app: elasticsearch }
+  ports:
+    - { name: main, port: 9200, targetPort: 9200 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: elasticsearch
+  namespace: quizverse
+  labels: { app: elasticsearch, tier: data }
+spec:
+  serviceName: elasticsearch
+  replicas: 1
+  selector: { matchLabels: { app: elasticsearch } }
+  template:
+    metadata:
+      labels: { app: elasticsearch, tier: data }
+    spec:
+      securityContext: { runAsUser: 1000 }
+      containers:
+        - name: elasticsearch
+          image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+          ports:
+            - containerPort: 9200
+          env:
+            - { name: discovery.type, value: single-node }
+            - { name: xpack.security.enabled, value: "false" }
+            - { name: ES_JAVA_OPTS, value: "-Xms512m -Xmx512m" }
+            - { name: cluster.routing.allocation.disk.threshold_enabled, value: "false" }
+          resources:
+            requests: { cpu: 100m, memory: 1200Mi }
+            limits: { memory: 1200Mi }
+          readinessProbe:
+            httpGet: { path: /_cluster/health, port: 9200 }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 30
+          volumeMounts:
+            - { name: data, mountPath: /usr/share/elasticsearch/data }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 2Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: minio
+  namespace: quizverse
+spec:
+  selector: { app: minio }
+  ports:
+    - { name: api, port: 9000, targetPort: 9000 }
+    - { name: console, port: 9001, targetPort: 9001 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: minio
+  namespace: quizverse
+  labels: { app: minio, tier: data }
+spec:
+  serviceName: minio
+  replicas: 1
+  selector: { matchLabels: { app: minio } }
+  template:
+    metadata:
+      labels: { app: minio, tier: data }
+    spec:
+      securityContext: { runAsUser: 0 }
+      containers:
+        - name: minio
+          image: cgr.dev/chainguard/minio:latest
+          args: ["server", "/data", "--console-address", ":9001"]
+          ports:
+            - containerPort: 9000
+          env:
+            - { name: MINIO_ROOT_USER, value: minio }
+            - name: MINIO_ROOT_PASSWORD
+              valueFrom: { secretKeyRef: { name: qv-secrets, key: MINIO_PASSWORD } }
+          resources:
+            requests: { cpu: 100m, memory: 512Mi }
+            limits: { memory: 512Mi }
+          readinessProbe:
+            httpGet: { path: /minio/health/ready, port: 9000 }
+            periodSeconds: 10
+          volumeMounts:
+            - { name: data, mountPath: /data }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 1Gi } }
+---
+# Browser-facing MinIO (media URLs): kind maps host :9000 -> nodePort 30900
+apiVersion: v1
+kind: Service
+metadata:
+  name: minio-public
+  namespace: quizverse
+spec:
+  type: NodePort
+  selector: { app: minio }
+  ports:
+    - { port: 9000, targetPort: 9000, nodePort: 30900 }
+---
+# Database-per-service: idempotent role/database creation (same script as docker-compose postgres-init).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postgres-init
+  namespace: quizverse
+spec:
+  backoffLimit: 20
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: OnFailure
+      initContainers:
+        - name: wait-postgres
+          image: postgres:16-alpine
+          command: ["sh", "-c", "until pg_isready -h postgres -U postgres; do echo waiting; sleep 3; done"]
+      containers:
+        - name: init
+          image: postgres:16-alpine
+          command: ["bash", "/scripts/init.sh"]
+          env:
+            - { name: PGHOST, value: postgres }
+            - { name: POSTGRES_USER, value: postgres }
+            - name: PGPASSWORD
+              valueFrom: { secretKeyRef: { name: qv-secrets, key: POSTGRES_PASSWORD } }
+            - { name: USER_DB_PASSWORD, valueFrom: { secretKeyRef: { name: qv-secrets, key: USER_DB_PASSWORD } } }
+            - { name: ATTEMPT_DB_PASSWORD, valueFrom: { secretKeyRef: { name: qv-secrets, key: ATTEMPT_DB_PASSWORD } } }
+            - { name: WALLET_DB_PASSWORD, valueFrom: { secretKeyRef: { name: qv-secrets, key: WALLET_DB_PASSWORD } } }
+            - { name: PAYMENT_DB_PASSWORD, valueFrom: { secretKeyRef: { name: qv-secrets, key: PAYMENT_DB_PASSWORD } } }
+            - { name: LEADERBOARD_DB_PASSWORD, valueFrom: { secretKeyRef: { name: qv-secrets, key: LEADERBOARD_DB_PASSWORD } } }
+            - { name: ENGAGEMENT_DB_PASSWORD, valueFrom: { secretKeyRef: { name: qv-secrets, key: ENGAGEMENT_DB_PASSWORD } } }
+            - { name: KEYCLOAK_DB_PASSWORD, valueFrom: { secretKeyRef: { name: qv-secrets, key: KEYCLOAK_DB_PASSWORD } } }
+          volumeMounts:
+            - { name: scripts, mountPath: /scripts }
+      volumes:
+        - name: scripts
+          configMap: { name: postgres-init-script }

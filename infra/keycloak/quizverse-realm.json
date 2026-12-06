@@ -1,0 +1,161 @@
+{
+  "realm": "quizverse",
+  "displayName": "QuizVerse",
+  "enabled": true,
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "verifyEmail": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "passwordPolicy": "length(8) and digits(1) and upperCase(1) and lowerCase(1) and notUsername",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 7200,
+  "ssoSessionMaxLifespan": 36000,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["tr", "en"],
+  "defaultLocale": "tr",
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "no-reply@quizverse.local",
+    "fromDisplayName": "QuizVerse"
+  },
+  "roles": {
+    "realm": [
+      { "name": "USER", "description": "Quiz player" },
+      { "name": "ADMIN", "description": "QuizVerse administrator" }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-quizverse",
+    "composite": true,
+    "composites": { "realm": ["USER", "offline_access", "uma_authorization"] }
+  },
+  "clients": [
+    {
+      "clientId": "quiz-app",
+      "name": "QuizVerse app (web + mobile)",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://localhost:8081/*",
+        "http://${PUBLIC_HOST:localhost}:8081/*",
+        "exp://*",
+        "quizverse://*"
+      ],
+      "webOrigins": ["http://localhost:8081", "http://${PUBLIC_HOST:localhost}:8081"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "+"
+      },
+      "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "email", "basic"],
+      "protocolMappers": [
+        {
+          "name": "quizverse-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "quizverse-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "admin-panel",
+      "name": "QuizVerse admin panel",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5173/*", "http://${PUBLIC_HOST:localhost}:5173/*"],
+      "webOrigins": ["http://localhost:5173", "http://${PUBLIC_HOST:localhost}:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "+"
+      },
+      "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "email", "basic"],
+      "protocolMappers": [
+        {
+          "name": "quizverse-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "quizverse-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "quizverse-backend",
+      "name": "Backend service account (user-service -> Keycloak Admin API)",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${KEYCLOAK_BACKEND_SECRET:change-me-backend-secret}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@quizverse.local",
+      "firstName": "Quiz",
+      "lastName": "Admin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "${QV_ADMIN_PASSWORD:Admin123!}", "temporary": false }],
+      "realmRoles": ["ADMIN", "USER", "default-roles-quizverse"]
+    },
+    {
+      "username": "deniz",
+      "email": "deniz@quizverse.local",
+      "firstName": "Deniz",
+      "lastName": "Demo",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "${QV_DEMO_PASSWORD:Demo1234!}", "temporary": false }],
+      "realmRoles": ["USER", "default-roles-quizverse"]
+    },
+    {
+      "username": "ayse",
+      "email": "ayse@quizverse.local",
+      "firstName": "Ayşe",
+      "lastName": "Demo",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "${QV_DEMO_PASSWORD:Demo1234!}", "temporary": false }],
+      "realmRoles": ["USER", "default-roles-quizverse"]
+    },
+    {
+      "username": "mehmet",
+      "email": "mehmet@quizverse.local",
+      "firstName": "Mehmet",
+      "lastName": "Demo",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "${QV_DEMO_PASSWORD:Demo1234!}", "temporary": false }],
+      "realmRoles": ["USER", "default-roles-quizverse"]
+    },
+    {
+      "username": "service-account-quizverse-backend",
+      "enabled": true,
+      "serviceAccountClientId": "quizverse-backend",
+      "clientRoles": { "realm-management": ["manage-users", "view-users"] }
+    }
+  ]
+}

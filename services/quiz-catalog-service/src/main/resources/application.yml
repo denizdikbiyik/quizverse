@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: quiz-catalog-service
+  data:
+    mongodb:
+      uri: mongodb://${MONGO_USER:root}:${MONGO_PASSWORD:mongo_pw}@${MONGO_HOST:mongodb}:27017/catalog?authSource=admin
+      auto-index-creation: true
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: 6379
+      password: ${REDIS_PASSWORD:redis_pw}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://minio:9000}
+  access-key: ${MINIO_USER:minio}
+  secret-key: ${MINIO_PASSWORD:minio_pw_123}
+  bucket: quiz-media
+  public-url: ${MEDIA_PUBLIC_URL:http://localhost:9000/quiz-media}
+
+quiz:
+  seed:
+    enabled: ${SEED_ENABLED:true}
+  security:
+    public-paths:
+      - /api/catalog/categories
+      - /api/catalog/tags
+      - /api/catalog/quizzes/*

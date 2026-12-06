@@ -1,0 +1,1316 @@
+{
+  "categories": [
+    {
+      "id": "genel-kultur",
+      "name": "Genel Kültür",
+      "parentId": null,
+      "icon": "earth",
+      "sortOrder": 1
+    },
+    {
+      "id": "cografya",
+      "name": "Coğrafya",
+      "parentId": "genel-kultur",
+      "icon": "map",
+      "sortOrder": 1
+    },
+    {
+      "id": "tarih",
+      "name": "Tarih",
+      "parentId": "genel-kultur",
+      "icon": "hourglass",
+      "sortOrder": 2
+    },
+    {
+      "id": "bilim",
+      "name": "Bilim",
+      "parentId": null,
+      "icon": "flask",
+      "sortOrder": 2
+    },
+    {
+      "id": "fizik",
+      "name": "Fizik",
+      "parentId": "bilim",
+      "icon": "magnet",
+      "sortOrder": 1
+    },
+    {
+      "id": "astronomi",
+      "name": "Astronomi",
+      "parentId": "bilim",
+      "icon": "planet",
+      "sortOrder": 2
+    },
+    {
+      "id": "biyoloji",
+      "name": "Biyoloji",
+      "parentId": "bilim",
+      "icon": "leaf",
+      "sortOrder": 3
+    },
+    {
+      "id": "teknoloji",
+      "name": "Teknoloji",
+      "parentId": null,
+      "icon": "code-slash",
+      "sortOrder": 3
+    },
+    {
+      "id": "programlama",
+      "name": "Programlama",
+      "parentId": "teknoloji",
+      "icon": "terminal",
+      "sortOrder": 1
+    },
+    {
+      "id": "yazilim-mimarisi",
+      "name": "Yazılım Mimarisi",
+      "parentId": "teknoloji",
+      "icon": "git-network",
+      "sortOrder": 2
+    },
+    {
+      "id": "spor",
+      "name": "Spor",
+      "parentId": null,
+      "icon": "football",
+      "sortOrder": 4
+    },
+    {
+      "id": "futbol",
+      "name": "Futbol",
+      "parentId": "spor",
+      "icon": "football",
+      "sortOrder": 1
+    },
+    {
+      "id": "basketbol",
+      "name": "Basketbol",
+      "parentId": "spor",
+      "icon": "basketball",
+      "sortOrder": 2
+    },
+    {
+      "id": "sanat",
+      "name": "Sanat ve Edebiyat",
+      "parentId": null,
+      "icon": "book",
+      "sortOrder": 5
+    },
+    {
+      "id": "edebiyat",
+      "name": "Edebiyat",
+      "parentId": "sanat",
+      "icon": "library",
+      "sortOrder": 1
+    },
+    {
+      "id": "muzik",
+      "name": "Müzik",
+      "parentId": "sanat",
+      "icon": "musical-notes",
+      "sortOrder": 2
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q-turkiye-cografya",
+      "title": "Türkiye Coğrafyası",
+      "description": "Dağlar, göller, iller ve bayraklar: Türkiye'yi ne kadar tanıyorsun?",
+      "categoryId": "genel-kultur",
+      "subcategoryId": "cografya",
+      "tags": [
+        "cografya",
+        "turkiye",
+        "bayraklar"
+      ],
+      "difficulty": "EASY",
+      "durationSeconds": 300,
+      "creditCost": 1,
+      "coverImageUrl": "https://picsum.photos/seed/cografya/800/400",
+      "questions": [
+        {
+          "id": "c1",
+          "type": "SINGLE_CHOICE",
+          "prompt": "Türkiye'nin en yüksek dağı hangisidir?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "Erciyes"
+            },
+            {
+              "id": "b",
+              "text": "Ağrı Dağı"
+            },
+            {
+              "id": "c",
+              "text": "Uludağ"
+            },
+            {
+              "id": "d",
+              "text": "Kaçkar Dağı"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "explanation": "Ağrı Dağı yaklaşık 5.137 m ile Türkiye'nin en yüksek noktasıdır."
+        },
+        {
+          "id": "c2",
+          "type": "TRUE_FALSE",
+          "prompt": "Van Gölü, Türkiye'nin yüzölçümü en büyük gölüdür.",
+          "points": 10,
+          "correctBoolean": true,
+          "explanation": "Van Gölü yaklaşık 3.700 km² ile en büyük gölümüzdür."
+        },
+        {
+          "id": "c3",
+          "type": "IMAGE_CHOICE",
+          "prompt": "Azerbaycan'ın bayrağı hangisidir?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "",
+              "imageUrl": "https://flagcdn.com/w320/uz.png"
+            },
+            {
+              "id": "b",
+              "text": "",
+              "imageUrl": "https://flagcdn.com/w320/az.png"
+            },
+            {
+              "id": "c",
+              "text": "",
+              "imageUrl": "https://flagcdn.com/w320/kz.png"
+            },
+            {
+              "id": "d",
+              "text": "",
+              "imageUrl": "https://flagcdn.com/w320/tm.png"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "explanation": "Mavi, kırmızı ve yeşil şeritli, ortasında ay-yıldız olan bayrak Azerbaycan'ındır."
+        },
+        {
+          "id": "c4",
+          "type": "HOTSPOT",
+          "prompt": "Türk bayrağı üzerinde yıldıza dokun.",
+          "points": 10,
+          "media": {
+            "type": "IMAGE",
+            "url": "https://flagcdn.com/w640/tr.png"
+          },
+          "hotspot": {
+            "x": 0.55,
+            "y": 0.32,
+            "width": 0.18,
+            "height": 0.36
+          },
+          "explanation": "Yıldız, hilalin açık tarafında, bayrağın yaklaşık %64 genişliğindedir."
+        },
+        {
+          "id": "c5",
+          "type": "NUMERIC",
+          "prompt": "Türkiye'de kaç il vardır?",
+          "points": 10,
+          "numericAnswer": 81,
+          "tolerance": 0,
+          "explanation": "Türkiye'de 81 il bulunur."
+        },
+        {
+          "id": "c6",
+          "type": "MATCHING",
+          "prompt": "İlleri bulundukları coğrafi bölgeyle eşleştir.",
+          "points": 20,
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "İzmir",
+              "right": "Ege"
+            },
+            {
+              "id": "p2",
+              "left": "Trabzon",
+              "right": "Karadeniz"
+            },
+            {
+              "id": "p3",
+              "left": "Diyarbakır",
+              "right": "Güneydoğu Anadolu"
+            },
+            {
+              "id": "p4",
+              "left": "Konya",
+              "right": "İç Anadolu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-tarih",
+      "title": "Tarihte Dönüm Noktaları",
+      "description": "Fetihlerden cumhuriyete, tarihin önemli anları.",
+      "categoryId": "genel-kultur",
+      "subcategoryId": "tarih",
+      "tags": [
+        "tarih",
+        "osmanli",
+        "turkiye"
+      ],
+      "difficulty": "MEDIUM",
+      "durationSeconds": 360,
+      "creditCost": 1,
+      "coverImageUrl": "https://picsum.photos/seed/tarih/800/400",
+      "questions": [
+        {
+          "id": "t1",
+          "type": "SLIDER",
+          "prompt": "İstanbul hangi yıl fethedildi?",
+          "points": 10,
+          "sliderMin": 1300,
+          "sliderMax": 1600,
+          "sliderStep": 1,
+          "sliderAnswer": 1453,
+          "tolerance": 0,
+          "explanation": "İstanbul 29 Mayıs 1453'te Fatih Sultan Mehmet tarafından fethedildi."
+        },
+        {
+          "id": "t2",
+          "type": "ORDERING",
+          "prompt": "Olayları eskiden yeniye sırala.",
+          "points": 20,
+          "items": [
+            {
+              "id": "i1",
+              "text": "Malazgirt Savaşı"
+            },
+            {
+              "id": "i2",
+              "text": "İstanbul'un Fethi"
+            },
+            {
+              "id": "i3",
+              "text": "Fransız İhtilali"
+            },
+            {
+              "id": "i4",
+              "text": "TBMM'nin açılışı"
+            }
+          ],
+          "explanation": "1071, 1453, 1789, 1920."
+        },
+        {
+          "id": "t3",
+          "type": "SINGLE_CHOICE",
+          "prompt": "Cumhuriyet hangi tarihte ilan edildi?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "23 Nisan 1920"
+            },
+            {
+              "id": "b",
+              "text": "30 Ağustos 1922"
+            },
+            {
+              "id": "c",
+              "text": "29 Ekim 1923"
+            },
+            {
+              "id": "d",
+              "text": "19 Mayıs 1919"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "t4",
+          "type": "SHORT_TEXT",
+          "prompt": "Osmanlı Devleti'nin kurucusu kimdir?",
+          "points": 10,
+          "acceptedAnswers": [
+            "Osman Bey",
+            "Osman Gazi",
+            "Osman"
+          ],
+          "hint": "Devlete adını veren kişi."
+        },
+        {
+          "id": "t5",
+          "type": "TRUE_FALSE",
+          "prompt": "Büyük Taarruz 1922 yılında yapılmıştır.",
+          "points": 10,
+          "correctBoolean": true
+        },
+        {
+          "id": "t6",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Aşağıdakilerden hangileri Osmanlı padişahıdır?",
+          "points": 15,
+          "options": [
+            {
+              "id": "a",
+              "text": "Fatih Sultan Mehmet"
+            },
+            {
+              "id": "b",
+              "text": "Kanuni Sultan Süleyman"
+            },
+            {
+              "id": "c",
+              "text": "Alparslan"
+            },
+            {
+              "id": "d",
+              "text": "Yavuz Sultan Selim"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "Alparslan bir Büyük Selçuklu sultanıdır."
+        }
+      ]
+    },
+    {
+      "id": "q-fizik",
+      "title": "Fiziğin Temelleri",
+      "description": "Kuvvet, hareket ve birimler üzerine temel sorular.",
+      "categoryId": "bilim",
+      "subcategoryId": "fizik",
+      "tags": [
+        "fizik",
+        "bilim"
+      ],
+      "difficulty": "MEDIUM",
+      "durationSeconds": 300,
+      "creditCost": 1,
+      "coverImageUrl": "https://picsum.photos/seed/fizik/800/400",
+      "questions": [
+        {
+          "id": "f1",
+          "type": "NUMERIC",
+          "prompt": "Dünya yüzeyinde yerçekimi ivmesi yaklaşık kaç m/s²'dir? (bir ondalık basamak)",
+          "points": 10,
+          "numericAnswer": 9.8,
+          "tolerance": 0.1
+        },
+        {
+          "id": "f2",
+          "type": "SINGLE_CHOICE",
+          "prompt": "Kuvvetin SI birimi nedir?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "Joule"
+            },
+            {
+              "id": "b",
+              "text": "Newton"
+            },
+            {
+              "id": "c",
+              "text": "Watt"
+            },
+            {
+              "id": "d",
+              "text": "Pascal"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "negativePoints": 2.5
+        },
+        {
+          "id": "f3",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Aşağıdakilerden hangileri vektörel büyüklüktür?",
+          "points": 15,
+          "options": [
+            {
+              "id": "a",
+              "text": "Hız (velocity)"
+            },
+            {
+              "id": "b",
+              "text": "Kuvvet"
+            },
+            {
+              "id": "c",
+              "text": "Kütle"
+            },
+            {
+              "id": "d",
+              "text": "İvme"
+            },
+            {
+              "id": "e",
+              "text": "Sıcaklık"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        },
+        {
+          "id": "f4",
+          "type": "FILL_BLANKS",
+          "prompt": "Newton'un ikinci yasasına göre F = {{b1}} × {{b2}}",
+          "points": 10,
+          "blanks": [
+            {
+              "id": "b1",
+              "acceptedAnswers": [
+                "m",
+                "kütle"
+              ]
+            },
+            {
+              "id": "b2",
+              "acceptedAnswers": [
+                "a",
+                "ivme"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f5",
+          "type": "TRUE_FALSE",
+          "prompt": "Işığın havadaki hızı, sesin havadaki hızından büyüktür.",
+          "points": 10,
+          "correctBoolean": true
+        },
+        {
+          "id": "f6",
+          "type": "SLIDER",
+          "prompt": "Su, deniz seviyesinde kaç °C'de kaynar?",
+          "points": 10,
+          "sliderMin": 0,
+          "sliderMax": 200,
+          "sliderStep": 1,
+          "sliderAnswer": 100,
+          "tolerance": 0
+        }
+      ]
+    },
+    {
+      "id": "q-uzay",
+      "title": "Uzay ve Gezegenler",
+      "description": "Güneş Sistemi'nde kısa bir yolculuk.",
+      "categoryId": "bilim",
+      "subcategoryId": "astronomi",
+      "tags": [
+        "uzay",
+        "gezegenler",
+        "bilim"
+      ],
+      "difficulty": "EASY",
+      "durationSeconds": 300,
+      "creditCost": 1,
+      "coverImageUrl": "https://picsum.photos/seed/uzay/800/400",
+      "questions": [
+        {
+          "id": "u1",
+          "type": "ORDERING",
+          "prompt": "Gezegenleri Güneş'e yakından uzağa sırala.",
+          "points": 20,
+          "items": [
+            {
+              "id": "i1",
+              "text": "Merkür"
+            },
+            {
+              "id": "i2",
+              "text": "Venüs"
+            },
+            {
+              "id": "i3",
+              "text": "Dünya"
+            },
+            {
+              "id": "i4",
+              "text": "Mars"
+            },
+            {
+              "id": "i5",
+              "text": "Jüpiter"
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "type": "CATEGORIZE",
+          "prompt": "Gezegenleri doğru gruba yerleştir.",
+          "points": 20,
+          "buckets": [
+            {
+              "id": "k",
+              "name": "Karasal gezegen"
+            },
+            {
+              "id": "g",
+              "name": "Dev gezegen"
+            }
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "Merkür",
+              "bucketId": "k"
+            },
+            {
+              "id": "i2",
+              "text": "Mars",
+              "bucketId": "k"
+            },
+            {
+              "id": "i3",
+              "text": "Venüs",
+              "bucketId": "k"
+            },
+            {
+              "id": "i4",
+              "text": "Jüpiter",
+              "bucketId": "g"
+            },
+            {
+              "id": "i5",
+              "text": "Satürn",
+              "bucketId": "g"
+            },
+            {
+              "id": "i6",
+              "text": "Neptün",
+              "bucketId": "g"
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "type": "SINGLE_CHOICE",
+          "prompt": "Güneş Sistemi'nin en büyük gezegeni hangisidir?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "Satürn"
+            },
+            {
+              "id": "b",
+              "text": "Jüpiter"
+            },
+            {
+              "id": "c",
+              "text": "Neptün"
+            },
+            {
+              "id": "d",
+              "text": "Uranüs"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "u4",
+          "type": "SLIDER",
+          "prompt": "İnsanlar Ay'a ilk kez hangi yıl ayak bastı?",
+          "points": 10,
+          "sliderMin": 1950,
+          "sliderMax": 2000,
+          "sliderStep": 1,
+          "sliderAnswer": 1969,
+          "tolerance": 0
+        },
+        {
+          "id": "u5",
+          "type": "TRUE_FALSE",
+          "prompt": "Mars'ın iki doğal uydusu vardır.",
+          "points": 10,
+          "correctBoolean": true,
+          "explanation": "Phobos ve Deimos."
+        },
+        {
+          "id": "u6",
+          "type": "SHORT_TEXT",
+          "prompt": "Güneş'e en yakın gezegen hangisidir?",
+          "points": 10,
+          "acceptedAnswers": [
+            "Merkür",
+            "Merkur",
+            "Mercury"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-java",
+      "title": "Java ile Programlama",
+      "description": "Operatörler, tipler ve nesne yönelimli temeller.",
+      "categoryId": "teknoloji",
+      "subcategoryId": "programlama",
+      "tags": [
+        "java",
+        "programlama",
+        "yazilim"
+      ],
+      "difficulty": "MEDIUM",
+      "durationSeconds": 420,
+      "creditCost": 2,
+      "coverImageUrl": "https://picsum.photos/seed/java/800/400",
+      "questions": [
+        {
+          "id": "j1",
+          "type": "SINGLE_CHOICE",
+          "prompt": "Bu kod ne yazdırır?",
+          "points": 15,
+          "codeSnippet": "int x = 5;\nSystem.out.println(x++ + ++x);",
+          "codeLanguage": "java",
+          "options": [
+            {
+              "id": "a",
+              "text": "10"
+            },
+            {
+              "id": "b",
+              "text": "11"
+            },
+            {
+              "id": "c",
+              "text": "12"
+            },
+            {
+              "id": "d",
+              "text": "13"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "explanation": "x++ 5 döner ve x 6 olur; ++x x'i 7 yapar ve 7 döner: 5 + 7 = 12."
+        },
+        {
+          "id": "j2",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Hangileri Java'da ilkel (primitive) tiptir?",
+          "points": 15,
+          "options": [
+            {
+              "id": "a",
+              "text": "int"
+            },
+            {
+              "id": "b",
+              "text": "String"
+            },
+            {
+              "id": "c",
+              "text": "boolean"
+            },
+            {
+              "id": "d",
+              "text": "double"
+            },
+            {
+              "id": "e",
+              "text": "Integer"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "id": "j3",
+          "type": "FILL_BLANKS",
+          "prompt": "Bir sınıftan kalıtım almak için {{b1}}, bir arayüzü uygulamak için {{b2}} anahtar kelimesi kullanılır.",
+          "points": 10,
+          "blanks": [
+            {
+              "id": "b1",
+              "acceptedAnswers": [
+                "extends"
+              ]
+            },
+            {
+              "id": "b2",
+              "acceptedAnswers": [
+                "implements"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "j4",
+          "type": "SHORT_TEXT",
+          "prompt": "Java'da tüm sınıfların örtük olarak türediği kök sınıfın adı nedir?",
+          "points": 10,
+          "acceptedAnswers": [
+            "Object",
+            "java.lang.Object"
+          ]
+        },
+        {
+          "id": "j5",
+          "type": "ORDERING",
+          "prompt": "Bir Java programının çalıştırılma adımlarını sırala.",
+          "points": 15,
+          "items": [
+            {
+              "id": "i1",
+              "text": "Kaynak kod (.java) yazılır"
+            },
+            {
+              "id": "i2",
+              "text": "javac ile derlenir"
+            },
+            {
+              "id": "i3",
+              "text": "Bytecode (.class) üretilir"
+            },
+            {
+              "id": "i4",
+              "text": "JVM bytecode'u çalıştırır"
+            }
+          ]
+        },
+        {
+          "id": "j6",
+          "type": "TRUE_FALSE",
+          "prompt": "Java'da String nesneleri değiştirilemez (immutable).",
+          "points": 10,
+          "correctBoolean": true
+        }
+      ]
+    },
+    {
+      "id": "q-mikroservis",
+      "title": "Mikroservis Mimarisi Desenleri",
+      "description": "Saga, Outbox, CQRS ve daha fazlası (Chris Richardson, Microservices Patterns).",
+      "categoryId": "teknoloji",
+      "subcategoryId": "yazilim-mimarisi",
+      "tags": [
+        "mikroservis",
+        "mimari",
+        "yazilim"
+      ],
+      "difficulty": "HARD",
+      "durationSeconds": 600,
+      "creditCost": 2,
+      "coverImageUrl": "https://picsum.photos/seed/mikroservis/800/400",
+      "questions": [
+        {
+          "id": "m1",
+          "type": "SINGLE_CHOICE",
+          "prompt": "Veritabanı güncellemesi ile mesaj yayınlamayı atomik yapmak için hangi desen kullanılır?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "Circuit Breaker"
+            },
+            {
+              "id": "b",
+              "text": "Transactional Outbox"
+            },
+            {
+              "id": "c",
+              "text": "API Gateway"
+            },
+            {
+              "id": "d",
+              "text": "Strangler Fig"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "MATCHING",
+          "prompt": "Desenleri çözdükleri problemle eşleştir.",
+          "points": 20,
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "Saga",
+              "right": "Servisler arası veri tutarlılığı"
+            },
+            {
+              "id": "p2",
+              "left": "Circuit Breaker",
+              "right": "Arızalı servise çağrıları kesmek"
+            },
+            {
+              "id": "p3",
+              "left": "CQRS",
+              "right": "Okuma ve yazma modellerini ayırmak"
+            },
+            {
+              "id": "p4",
+              "left": "API Gateway",
+              "right": "İstemciler için tek giriş noktası"
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "CATEGORIZE",
+          "prompt": "İletişim biçimlerini sınıflandır.",
+          "points": 20,
+          "buckets": [
+            {
+              "id": "s",
+              "name": "Senkron"
+            },
+            {
+              "id": "a",
+              "name": "Asenkron"
+            }
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "REST çağrısı",
+              "bucketId": "s"
+            },
+            {
+              "id": "i2",
+              "text": "gRPC çağrısı",
+              "bucketId": "s"
+            },
+            {
+              "id": "i3",
+              "text": "Kafka olayı",
+              "bucketId": "a"
+            },
+            {
+              "id": "i4",
+              "text": "RabbitMQ kuyruğu",
+              "bucketId": "a"
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Mikroservis mimarisinin avantajlarından hangileri doğrudur?",
+          "points": 15,
+          "options": [
+            {
+              "id": "a",
+              "text": "Servislerin bağımsız dağıtılabilmesi"
+            },
+            {
+              "id": "b",
+              "text": "Teknoloji çeşitliliği"
+            },
+            {
+              "id": "c",
+              "text": "Dağıtık işlemlerin daha kolay olması"
+            },
+            {
+              "id": "d",
+              "text": "Servislerin bağımsız ölçeklenebilmesi"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        },
+        {
+          "id": "m5",
+          "type": "TRUE_FALSE",
+          "prompt": "Database per service deseninde servisler birbirlerinin tablolarına doğrudan erişebilir.",
+          "points": 10,
+          "correctBoolean": false
+        },
+        {
+          "id": "m6",
+          "type": "ESSAY",
+          "prompt": "Orkestrasyon ve koreografi tabanlı saga arasındaki farkları kısaca açıkla.",
+          "points": 20,
+          "explanation": "Orkestrasyonda merkezi bir orkestratör adımları komutlarla yönetir; koreografide servisler birbirinin olaylarına tepki verir."
+        }
+      ]
+    },
+    {
+      "id": "q-futbol",
+      "title": "Futbol Bilgisi",
+      "description": "Kurallar, turnuvalar ve ligler.",
+      "categoryId": "spor",
+      "subcategoryId": "futbol",
+      "tags": [
+        "futbol",
+        "spor"
+      ],
+      "difficulty": "EASY",
+      "durationSeconds": 240,
+      "creditCost": 1,
+      "coverImageUrl": "https://picsum.photos/seed/futbol/800/400",
+      "questions": [
+        {
+          "id": "s1",
+          "type": "NUMERIC",
+          "prompt": "Bir futbol takımı sahaya kaç oyuncuyla çıkar?",
+          "points": 10,
+          "numericAnswer": 11,
+          "tolerance": 0
+        },
+        {
+          "id": "s2",
+          "type": "SINGLE_CHOICE",
+          "prompt": "FIFA Dünya Kupası kaç yılda bir düzenlenir?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "2"
+            },
+            {
+              "id": "b",
+              "text": "3"
+            },
+            {
+              "id": "c",
+              "text": "4"
+            },
+            {
+              "id": "d",
+              "text": "5"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "TRUE_FALSE",
+          "prompt": "Türkiye, 2002 FIFA Dünya Kupası'nı üçüncü olarak tamamladı.",
+          "points": 10,
+          "correctBoolean": true
+        },
+        {
+          "id": "s4",
+          "type": "SLIDER",
+          "prompt": "İlk FIFA Dünya Kupası hangi yıl düzenlendi?",
+          "points": 10,
+          "sliderMin": 1900,
+          "sliderMax": 1960,
+          "sliderStep": 1,
+          "sliderAnswer": 1930,
+          "tolerance": 0
+        },
+        {
+          "id": "s5",
+          "type": "MATCHING",
+          "prompt": "Ligleri ülkeleriyle eşleştir.",
+          "points": 20,
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "Premier League",
+              "right": "İngiltere"
+            },
+            {
+              "id": "p2",
+              "left": "La Liga",
+              "right": "İspanya"
+            },
+            {
+              "id": "p3",
+              "left": "Serie A",
+              "right": "İtalya"
+            },
+            {
+              "id": "p4",
+              "left": "Bundesliga",
+              "right": "Almanya"
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "IMAGE_CHOICE",
+          "prompt": "2018 Dünya Kupası'nı kazanan ülkenin bayrağı hangisidir?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "",
+              "imageUrl": "https://flagcdn.com/w320/hr.png"
+            },
+            {
+              "id": "b",
+              "text": "",
+              "imageUrl": "https://flagcdn.com/w320/br.png"
+            },
+            {
+              "id": "c",
+              "text": "",
+              "imageUrl": "https://flagcdn.com/w320/fr.png"
+            },
+            {
+              "id": "d",
+              "text": "",
+              "imageUrl": "https://flagcdn.com/w320/de.png"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "explanation": "Fransa finalde Hırvatistan'ı 4-2 yendi."
+        }
+      ]
+    },
+    {
+      "id": "q-edebiyat",
+      "title": "Türk Edebiyatı",
+      "description": "Yazarlar, eserler ve şairler.",
+      "categoryId": "sanat",
+      "subcategoryId": "edebiyat",
+      "tags": [
+        "edebiyat",
+        "kitap"
+      ],
+      "difficulty": "MEDIUM",
+      "durationSeconds": 360,
+      "creditCost": 1,
+      "coverImageUrl": "https://picsum.photos/seed/edebiyat/800/400",
+      "questions": [
+        {
+          "id": "e1",
+          "type": "MATCHING",
+          "prompt": "Yazarları eserleriyle eşleştir.",
+          "points": 20,
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "Sabahattin Ali",
+              "right": "Kürk Mantolu Madonna"
+            },
+            {
+              "id": "p2",
+              "left": "Yaşar Kemal",
+              "right": "İnce Memed"
+            },
+            {
+              "id": "p3",
+              "left": "Orhan Pamuk",
+              "right": "Kar"
+            },
+            {
+              "id": "p4",
+              "left": "Ahmet Hamdi Tanpınar",
+              "right": "Saatleri Ayarlama Enstitüsü"
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "type": "SINGLE_CHOICE",
+          "prompt": "Nobel Edebiyat Ödülü'nü kazanan ilk Türk yazar kimdir?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yaşar Kemal"
+            },
+            {
+              "id": "b",
+              "text": "Orhan Pamuk"
+            },
+            {
+              "id": "c",
+              "text": "Nazım Hikmet"
+            },
+            {
+              "id": "d",
+              "text": "Elif Şafak"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "explanation": "Orhan Pamuk 2006'da ödülü aldı."
+        },
+        {
+          "id": "e3",
+          "type": "SHORT_TEXT",
+          "prompt": "İstiklal Marşı'nın şairi kimdir?",
+          "points": 10,
+          "acceptedAnswers": [
+            "Mehmet Akif Ersoy",
+            "Mehmet Akif"
+          ]
+        },
+        {
+          "id": "e4",
+          "type": "FILL_BLANKS",
+          "prompt": "'Çalıkuşu' romanını {{b1}}, 'Sinekli Bakkal' romanını {{b2}} yazmıştır.",
+          "points": 20,
+          "blanks": [
+            {
+              "id": "b1",
+              "acceptedAnswers": [
+                "Reşat Nuri Güntekin",
+                "Reşat Nuri"
+              ]
+            },
+            {
+              "id": "b2",
+              "acceptedAnswers": [
+                "Halide Edib Adıvar",
+                "Halide Edip Adıvar",
+                "Halide Edib",
+                "Halide Edip"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "type": "TRUE_FALSE",
+          "prompt": "'Memleketimden İnsan Manzaraları' Nazım Hikmet'in eseridir.",
+          "points": 10,
+          "correctBoolean": true
+        },
+        {
+          "id": "e6",
+          "type": "SINGLE_CHOICE",
+          "prompt": "'Leyla ile Mecnun' mesnevisiyle en çok tanınan divan şairi kimdir?",
+          "points": 10,
+          "options": [
+            {
+              "id": "a",
+              "text": "Fuzuli"
+            },
+            {
+              "id": "b",
+              "text": "Baki"
+            },
+            {
+              "id": "c",
+              "text": "Nedim"
+            },
+            {
+              "id": "d",
+              "text": "Nefi"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q-ses-goruntu",
+      "title": "Ses ve Görüntü",
+      "description": "Dinle, izle, cevapla: sesli ve videolu sorular.",
+      "categoryId": "sanat",
+      "subcategoryId": "muzik",
+      "tags": [
+        "muzik",
+        "ses",
+        "video"
+      ],
+      "difficulty": "EASY",
+      "durationSeconds": 180,
+      "creditCost": 1,
+      "coverImageUrl": "https://picsum.photos/seed/ses/800/400",
+      "questions": [
+        {
+          "id": "v1",
+          "type": "SINGLE_CHOICE",
+          "prompt": "Dinlediğin ses hangi notadır?",
+          "points": 10,
+          "media": {
+            "type": "AUDIO",
+            "url": "{{MEDIA}}/nota-la-440.wav"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Do"
+            },
+            {
+              "id": "b",
+              "text": "Re"
+            },
+            {
+              "id": "c",
+              "text": "La"
+            },
+            {
+              "id": "d",
+              "text": "Si"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "hint": "Orkestralar akort yaparken bu sesi kullanır.",
+          "explanation": "440 Hz, La (A4) notasıdır; standart akort sesidir."
+        },
+        {
+          "id": "v2",
+          "type": "NUMERIC",
+          "prompt": "Videoda toplam kaç kırmızı kare beliriyor?",
+          "points": 10,
+          "media": {
+            "type": "VIDEO",
+            "url": "{{MEDIA}}/kareler.mp4"
+          },
+          "numericAnswer": 3,
+          "tolerance": 0,
+          "explanation": "Saniye 1, 2 ve 3'te birer kırmızı kare belirir; mavi dikdörtgen sayılmaz."
+        },
+        {
+          "id": "v3",
+          "type": "TRUE_FALSE",
+          "prompt": "Ses dalgaları boşlukta (vakumda) yayılabilir.",
+          "points": 10,
+          "correctBoolean": false,
+          "explanation": "Ses mekanik bir dalgadır, yayılmak için bir ortama (hava, su…) ihtiyaç duyar."
+        },
+        {
+          "id": "v4",
+          "type": "SLIDER",
+          "prompt": "İnsan kulağının duyabildiği en yüksek frekans yaklaşık kaç kHz'dir?",
+          "points": 10,
+          "sliderMin": 5,
+          "sliderMax": 40,
+          "sliderStep": 1,
+          "sliderAnswer": 20,
+          "tolerance": 1
+        }
+      ]
+    }
+  ]
+}

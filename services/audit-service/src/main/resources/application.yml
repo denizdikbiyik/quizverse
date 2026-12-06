@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: audit-service
+  kafka:
+    consumer:
+      # the audit log must see every event since the beginning
+      auto-offset-reset: earliest
+      properties:
+        # topic-pattern subscription: discover newly created topics quickly
+        metadata.max.age.ms: 30000
+
+elasticsearch:
+  url: ${ES_URL:http://elasticsearch:9200}

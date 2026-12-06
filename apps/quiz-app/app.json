@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "QuizVerse",
+    "slug": "quizverse",
+    "scheme": "quizverse",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.quizverse.app"
+    },
+    "android": {
+      "package": "com.quizverse.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-status-bar",
+      "expo-audio",
+      "expo-video"
+    ]
+  }
+}

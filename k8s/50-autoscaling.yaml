@@ -1,0 +1,46 @@
+# Horizontal Pod Autoscaling for the two hot paths (needs metrics-server; deploy-kind.sh installs it).
+# Stateless services + Kafka consumer groups make horizontal scaling safe (Microservices Patterns ch. 12, scale cube X-axis).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-gateway
+  namespace: quizverse
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: api-gateway }
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: attempt-service
+  namespace: quizverse
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: attempt-service }
+  minReplicas: 2
+  maxReplicas: 3   # attempt.events has 3 partitions -> at most 3 useful consumers
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+---
+# Keep at least one gateway / attempt pod during voluntary disruptions (node drain, rolling upgrade).
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api-gateway
+  namespace: quizverse
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: api-gateway } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: attempt-service
+  namespace: quizverse
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: attempt-service } }

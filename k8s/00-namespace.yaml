@@ -1,0 +1,7 @@
+# QuizVerse on Kubernetes (kind). Apply order: 00 -> 50 (deploy-kind.sh does it).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: quizverse
+  labels:
+    app.kubernetes.io/part-of: quizverse

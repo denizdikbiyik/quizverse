@@ -1,0 +1,12 @@
+# kind cluster for QuizVerse. Host ports match docker-compose, so the apps and Keycloak URLs stay the same:
+#   localhost:8080 -> api-gateway   localhost:8180 -> Keycloak   localhost:9000 -> MinIO (media)
+# Stop docker compose first (`make down`), both cannot use these ports at the same time.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: quizverse
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - { containerPort: 30080, hostPort: 8080, protocol: TCP }
+      - { containerPort: 30180, hostPort: 8180, protocol: TCP }
+      - { containerPort: 30900, hostPort: 9000, protocol: TCP }

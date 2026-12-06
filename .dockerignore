@@ -1,0 +1,11 @@
+**/node_modules
+**/target
+**/dist
+**/.expo
+apps
+docs
+k8s
+tests
+.git
+.github
+.env

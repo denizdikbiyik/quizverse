@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:5432/user_db
+    username: ${DB_USER:user_svc}
+    password: ${DB_PASSWORD:user_svc_pw}
+
+keycloak:
+  admin:
+    base-url: ${KEYCLOAK_INTERNAL_URL:http://keycloak:8080}
+    realm: ${KEYCLOAK_REALM:quizverse}
+    client-id: ${KEYCLOAK_BACKEND_CLIENT:quizverse-backend}
+    client-secret: ${KEYCLOAK_BACKEND_SECRET:change-me-backend-secret}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      keycloak:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 20s
+  timelimiter:
+    instances:
+      keycloak:
+        timeout-duration: 3s

@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: engagement-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:5432/engagement_db
+    username: ${DB_USER:engagement_svc}
+    password: ${DB_PASSWORD:engagement_svc_pw}
+
+engagement:
+  zone: Europe/Istanbul
+  max-open-reports-per-user: 20

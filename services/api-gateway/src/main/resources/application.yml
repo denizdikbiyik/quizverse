@@ -1,0 +1,169 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: api-gateway
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: 6379
+      password: ${REDIS_PASSWORD:redis_pw}
+  cloud:
+    gateway:
+      default-filters:
+        - name: RequestSize
+          args:
+            maxSize: 6MB
+        - name: RequestRateLimiter
+          args:
+            key-resolver: "#{@callerKeyResolver}"
+            redis-rate-limiter.replenishRate: ${RATE_LIMIT_PER_SEC:20}
+            redis-rate-limiter.burstCapacity: ${RATE_LIMIT_BURST:40}
+            redis-rate-limiter.requestedTokens: 1
+        - RemoveRequestHeader=Cookie
+      routes:
+        - id: user-service
+          uri: ${USER_SERVICE_URL:http://user-service:8080}
+          predicates: [ "Path=/api/users/**" ]
+          filters: [ "CircuitBreaker=name=user,fallbackUri=forward:/fallback/user" ]
+        - id: quiz-catalog-service
+          uri: ${CATALOG_SERVICE_URL:http://quiz-catalog-service:8080}
+          predicates: [ "Path=/api/catalog/**" ]
+          filters: [ "CircuitBreaker=name=catalog,fallbackUri=forward:/fallback/catalog" ]
+        - id: discovery-service
+          uri: ${DISCOVERY_SERVICE_URL:http://discovery-service:8080}
+          predicates: [ "Path=/api/discovery/**" ]
+          filters: [ "CircuitBreaker=name=discovery,fallbackUri=forward:/fallback/discovery" ]
+        - id: attempt-service
+          uri: ${ATTEMPT_SERVICE_URL:http://attempt-service:8080}
+          predicates: [ "Path=/api/attempts/**" ]
+          filters: [ "CircuitBreaker=name=attempt,fallbackUri=forward:/fallback/attempt" ]
+        - id: wallet-service
+          uri: ${WALLET_SERVICE_URL:http://wallet-service:8080}
+          predicates: [ "Path=/api/wallet/**" ]
+          filters: [ "CircuitBreaker=name=wallet,fallbackUri=forward:/fallback/wallet" ]
+        - id: payment-service
+          uri: ${PAYMENT_SERVICE_URL:http://payment-service:8080}
+          predicates: [ "Path=/api/payments/**" ]
+          filters: [ "CircuitBreaker=name=payment,fallbackUri=forward:/fallback/payment" ]
+        - id: leaderboard-service
+          uri: ${LEADERBOARD_SERVICE_URL:http://leaderboard-service:8080}
+          predicates: [ "Path=/api/leaderboards/**" ]
+          filters: [ "CircuitBreaker=name=leaderboard,fallbackUri=forward:/fallback/leaderboard" ]
+        - id: audit-service
+          uri: ${AUDIT_SERVICE_URL:http://audit-service:8080}
+          predicates: [ "Path=/api/audit/**" ]
+          filters: [ "CircuitBreaker=name=audit,fallbackUri=forward:/fallback/audit" ]
+        - id: engagement-service
+          uri: ${ENGAGEMENT_SERVICE_URL:http://engagement-service:8080}
+          predicates: [ "Path=/api/engagement/**" ]
+          filters: [ "CircuitBreaker=name=engagement,fallbackUri=forward:/fallback/engagement" ]
+        - id: notification-service
+          uri: ${NOTIFICATION_SERVICE_URL:http://notification-service:3000}
+          predicates: [ "Path=/api/notifications/**" ]
+          filters: [ "CircuitBreaker=name=notification,fallbackUri=forward:/fallback/notification" ]
+        # WebSocket (Socket.IO). The gateway upgrades http -> ws automatically.
+        - id: notification-socket
+          uri: ${NOTIFICATION_SERVICE_URL:http://notification-service:3000}
+          predicates: [ "Path=/socket.io/**" ]
+        # OpenAPI documents of every service for the aggregated Swagger UI
+        - id: docs-user
+          uri: ${USER_SERVICE_URL:http://user-service:8080}
+          predicates: [ "Path=/docs/user/v3/api-docs" ]
+          filters: [ "SetPath=/v3/api-docs" ]
+        - id: docs-catalog
+          uri: ${CATALOG_SERVICE_URL:http://quiz-catalog-service:8080}
+          predicates: [ "Path=/docs/catalog/v3/api-docs" ]
+          filters: [ "SetPath=/v3/api-docs" ]
+        - id: docs-discovery
+          uri: ${DISCOVERY_SERVICE_URL:http://discovery-service:8080}
+          predicates: [ "Path=/docs/discovery/v3/api-docs" ]
+          filters: [ "SetPath=/v3/api-docs" ]
+        - id: docs-attempt
+          uri: ${ATTEMPT_SERVICE_URL:http://attempt-service:8080}
+          predicates: [ "Path=/docs/attempt/v3/api-docs" ]
+          filters: [ "SetPath=/v3/api-docs" ]
+        - id: docs-wallet
+          uri: ${WALLET_SERVICE_URL:http://wallet-service:8080}
+          predicates: [ "Path=/docs/wallet/v3/api-docs" ]
+          filters: [ "SetPath=/v3/api-docs" ]
+        - id: docs-payment
+          uri: ${PAYMENT_SERVICE_URL:http://payment-service:8080}
+          predicates: [ "Path=/docs/payment/v3/api-docs" ]
+          filters: [ "SetPath=/v3/api-docs" ]
+        - id: docs-leaderboard
+          uri: ${LEADERBOARD_SERVICE_URL:http://leaderboard-service:8080}
+          predicates: [ "Path=/docs/leaderboard/v3/api-docs" ]
+          filters: [ "SetPath=/v3/api-docs" ]
+        - id: docs-engagement
+          uri: ${ENGAGEMENT_SERVICE_URL:http://engagement-service:8080}
+          predicates: [ "Path=/docs/engagement/v3/api-docs" ]
+          filters: [ "SetPath=/v3/api-docs" ]
+        - id: docs-audit
+          uri: ${AUDIT_SERVICE_URL:http://audit-service:8080}
+          predicates: [ "Path=/docs/audit/v3/api-docs" ]
+          filters: [ "SetPath=/v3/api-docs" ]
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 5
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 15s
+
+gateway:
+  cors-origins: ${CORS_ORIGINS:http://localhost:8081,http://localhost:5173,http://localhost:19006}
+
+quiz:
+  security:
+    jwk-set-uri: ${JWK_SET_URI:http://keycloak:8080/realms/quizverse/protocol/openid-connect/certs}
+    issuer: ${JWT_ISSUER:http://localhost:8180/realms/quizverse}
+    audience: quizverse-api
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - { name: user-service, url: /docs/user/v3/api-docs }
+      - { name: quiz-catalog-service, url: /docs/catalog/v3/api-docs }
+      - { name: discovery-service, url: /docs/discovery/v3/api-docs }
+      - { name: attempt-service, url: /docs/attempt/v3/api-docs }
+      - { name: wallet-service, url: /docs/wallet/v3/api-docs }
+      - { name: payment-service, url: /docs/payment/v3/api-docs }
+      - { name: leaderboard-service, url: /docs/leaderboard/v3/api-docs }
+      - { name: audit-service, url: /docs/audit/v3/api-docs }
+      - { name: engagement-service, url: /docs/engagement/v3/api-docs }
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics,gateway
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: api-gateway
+  tracing:
+    enabled: ${TRACING_ENABLED:true}
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: ${OTLP_ENDPOINT:http://jaeger:4318/v1/traces}
+
+logging:
+  structured:
+    format:
+      console: ${LOG_FORMAT:ecs}

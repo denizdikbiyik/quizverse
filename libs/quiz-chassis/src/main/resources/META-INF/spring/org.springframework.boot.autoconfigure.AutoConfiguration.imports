@@ -1,0 +1,2 @@
+com.quizverse.chassis.ChassisAutoConfiguration
+com.quizverse.chassis.security.ChassisSecurityAutoConfiguration

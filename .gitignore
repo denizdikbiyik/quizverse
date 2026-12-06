@@ -1,0 +1,13 @@
+.env
+**/target/
+**/node_modules/
+**/dist/
+**/.expo/
+apps/quiz-app/.env
+apps/admin-panel/.env
+.idea/
+.vscode/
+*.iml
+.DS_Store
+tests/perf/perf-summary.json
+compose-logs.txt

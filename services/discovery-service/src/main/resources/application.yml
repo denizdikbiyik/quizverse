@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: discovery-service
+
+elasticsearch:
+  url: ${ES_URL:http://elasticsearch:9200}
+
+quiz:
+  security:
+    public-paths:
+      - /api/discovery/search
+      - /api/discovery/popular

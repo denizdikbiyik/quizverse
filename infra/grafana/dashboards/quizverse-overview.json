@@ -1,0 +1,70 @@
+{
+  "uid": "quizverse-overview",
+  "title": "QuizVerse - Servis Genel Bakış",
+  "tags": ["quizverse"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Anlık aktif kullanıcı",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "max(quizverse_active_users)", "refId": "A" }]
+    },
+    {
+      "id": 2, "type": "stat", "title": "Açık WebSocket bağlantısı",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum(quizverse_socket_connections)", "refId": "A" }]
+    },
+    {
+      "id": 3, "type": "stat", "title": "Ayakta olan servis",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum(up)", "refId": "A" }]
+    },
+    {
+      "id": 4, "type": "stat", "title": "5xx oranı (5 dk)",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percentunit" } },
+      "targets": [{ "expr": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m])) / clamp_min(sum(rate(http_server_requests_seconds_count[5m])), 1e-9)", "refId": "A" }]
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "İstek / sn (servis bazında)",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps" } },
+      "targets": [{ "expr": "sum by (application) (rate(http_server_requests_seconds_count[1m]))", "legendFormat": "{{application}}", "refId": "A" }]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "p95 gecikme (servis bazında)",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum by (le, application) (rate(http_server_requests_seconds_bucket[5m])))", "legendFormat": "{{application}}", "refId": "A" }]
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "JVM heap kullanımı",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "bytes" } },
+      "targets": [{ "expr": "sum by (application) (jvm_memory_used_bytes{area=\"heap\"})", "legendFormat": "{{application}}", "refId": "A" }]
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "Tüketilen olaylar (bildirim servisi)",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum by (type) (rate(quizverse_notification_events_total[1m]))", "legendFormat": "{{type}}", "refId": "A" }]
+    },
+    {
+      "id": 9, "type": "table", "title": "Circuit breaker durumları",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 23 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "resilience4j_circuitbreaker_state == 1", "format": "table", "instant": true, "refId": "A" }]
+    }
+  ]
+}

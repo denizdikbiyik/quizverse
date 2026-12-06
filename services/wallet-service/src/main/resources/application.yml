@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: wallet-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:5432/wallet_db
+    username: ${DB_USER:wallet_svc}
+    password: ${DB_PASSWORD:wallet_svc_pw}
+
+wallet:
+  signup-bonus: 3

@@ -1,0 +1,203 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mutation:
+        description: 'Also run mutation testing (PIT)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Java services (build + unit/integration tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # unit tests + ArchUnit architecture rules + JaCoCo coverage
+      - run: mvn -B verify
+      - name: Test report (shown on the run page)
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: '**/target/surefire-reports/TEST-*.xml'
+          check_name: Java unit test results
+          detailed_summary: true
+      - name: Coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco
+          path: '**/target/site/jacoco/'
+          if-no-files-found: ignore
+
+  notification-service:
+    name: notification-service (NestJS)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/notification-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test -- --ci --verbose
+      - run: npm run build
+
+  admin-panel:
+    name: admin-panel (React)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/admin-panel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+
+  quiz-app:
+    name: quiz-app (unit tests + typecheck)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/quiz-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run test:unit
+      - run: npm run setup
+      - run: npx tsc --noEmit
+
+  system-tests:
+    name: System tests (whole stack + API tests + k6 smoke)
+    if: github.event_name != 'pull_request'
+    needs: [backend, notification-service]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Start the system (core profile)
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
+          bash tests/wait-healthy.sh
+      - name: API / system tests
+        run: node --test --test-reporter=spec tests/api/*.test.mjs
+      - name: Performance smoke test (k6, 5 users, 20 s)
+        run: |
+          docker run --rm -i --network quizverse_default -v "$PWD/tests/perf:/out" -e OUT_DIR=/out -e PROFILE=smoke \
+            -e KC_ADMIN_PASSWORD="$(grep -E '^KEYCLOAK_ADMIN_PASSWORD=' .env | cut -d= -f2-)" \
+            -e API_URL=http://api-gateway:8080 -e KC_URL=http://keycloak:8080 grafana/k6 run - < tests/perf/load.js
+      - name: Keep the k6 summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-summary
+          path: tests/perf/perf-summary.json
+          if-no-files-found: ignore
+      - name: Service logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail=200 > compose-logs.txt; tail -n 400 compose-logs.txt
+      - name: Stop
+        if: always()
+        run: docker compose down -v
+
+  mutation:
+    name: Mutation testing (PIT, on demand)
+    if: github.event_name == 'workflow_dispatch' && inputs.mutation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B -pl services/wallet-service,services/payment-service,services/leaderboard-service,services/engagement-service -am test-compile org.pitest:pitest-maven:mutationCoverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pit-reports
+          path: '**/target/pit-reports/'
+
+  security:
+    name: Security scans
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scanning (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Vulnerability scan of dependencies and IaC (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '0'
+          format: table
+
+  images:
+    name: Build & push images (GHCR, amd64 + arm64)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [backend, notification-service]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [api-gateway, user-service, quiz-catalog-service, discovery-service, attempt-service,
+                  wallet-service, payment-service, leaderboard-service, audit-service, engagement-service, notification-service]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Lowercase repository owner
+        run: echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.service == 'notification-service' && 'services/notification-service' || '.' }}
+          file: ${{ matrix.service == 'notification-service' && 'services/notification-service/Dockerfile' || 'docker/java-service.Dockerfile' }}
+          build-args: SERVICE=${{ matrix.service }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/${{ env.OWNER }}/quizverse-${{ matrix.service }}:latest
+            ghcr.io/${{ env.OWNER }}/quizverse-${{ matrix.service }}:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
