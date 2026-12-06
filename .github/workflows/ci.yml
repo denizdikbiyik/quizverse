@@ -40,7 +40,7 @@ jobs:
           detailed_summary: true
       - name: Coverage report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jacoco
           path: '**/target/site/jacoco/'
@@ -115,7 +115,7 @@ jobs:
             -e API_URL=http://api-gateway:8080 -e KC_URL=http://keycloak:8080 grafana/k6 run - < tests/perf/load.js
       - name: Keep the k6 summary
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: k6-summary
           path: tests/perf/perf-summary.json
@@ -139,7 +139,7 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B -pl services/wallet-service,services/payment-service,services/leaderboard-service,services/engagement-service -am test-compile org.pitest:pitest-maven:mutationCoverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: pit-reports
           path: '**/target/pit-reports/'
